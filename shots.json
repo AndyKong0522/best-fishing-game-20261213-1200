@@ -1,5 +1,6 @@
 [
-  { "name": "1-start.jpg", "query": "?shot=start&seed=1" },
-  { "name": "2-play.jpg", "query": "?shot=play&seed=1" },
-  { "name": "3-end.jpg", "query": "?shot=end&seed=1" }
+  { "name": "1-fight.png", "description": "A hooked fish with line tension and stamina visible." },
+  { "name": "2-catch.png", "description": "The Catch Ledger records a landed fish and its value." },
+  { "name": "3-shop.png", "description": "The Boathouse shows haul sales and gear upgrades." },
+  { "name": "4-cast.png", "description": "A live cast with the lure depth and lake conditions visible." }
 ]

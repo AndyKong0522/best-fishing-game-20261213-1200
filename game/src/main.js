@@ -156,7 +156,9 @@ document.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
   if (button.dataset.action) command(button.dataset.action);
-  if (button.dataset.trade && state.panel === 'shop' && trade(state.ledger, button.dataset.trade)) {
+  const tradeNotice = button.dataset.trade && state.panel === 'shop' && trade(state.ledger, button.dataset.trade);
+  if (tradeNotice) {
+    state.notice = tradeNotice;
     audio.play('coin');
     updatePanel('shop');
   }

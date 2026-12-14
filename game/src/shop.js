@@ -23,12 +23,12 @@ export function trade(ledger, command) {
     haul(ledger).forEach(fish => { fish.sold = true; });
     ledger.earned += price;
     ledger.coins += price;
-    return true;
+    return `Sold haul for ${price} coins`;
   }
   if (command === 'creel' && ledger.capacity === 8 && ledger.coins >= 46) {
     ledger.capacity = 16;
     ledger.coins -= 46;
-    return true;
+    return 'Upgraded to Wicker Creel';
   }
   const [slot, key] = command.split('-');
   if (slot !== 'rod' && slot !== 'lure') return false;
@@ -42,7 +42,7 @@ export function trade(ledger, command) {
     owned.add(index);
   }
   ledger[slot] = index;
-  return true;
+  return `Equipped ${item.name}`;
 }
 
 function equipment(ledger, slot, gear) {
