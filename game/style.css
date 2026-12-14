@@ -1,0 +1,56 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; font-family: "Segoe UI", sans-serif; color: #f8eacc; background: #091b24; }
+body { margin: 0; display: grid; place-items: center; min-height: 100vh; overflow: hidden; }
+#game { width: min(100vw, 177.78vh); aspect-ratio: 16/9; display: grid; grid-template-rows: 12% 76% 12%; container-type: inline-size; background: #102830; }
+header, footer { display: flex; align-items: center; justify-content: space-between; padding: 0 2.2cqw; gap: 1cqw; z-index: 1; }
+header { border-bottom: 1px solid #bd9564; }
+footer { border-top: 1px solid #bd9564; }
+.brand { display: flex; align-items: center; gap: 0.8cqw; }
+.brand strong { font: bold 2.55cqw Georgia, serif; }
+.seal { color: #f3bd77; display: grid; place-items: center; font-size: 2cqw; width: 3.5cqw; height: 3.5cqw; border: 1px solid #b58d57; border-radius: 50%; }
+small, .eyebrow { display: block; color: #eabd84; font-size: 0.98cqw; font-weight: 700; letter-spacing: 0.16em; }
+.metric { border-left: 1px solid #38525a; padding-left: 1.1cqw; font-size: 1.42cqw; line-height: 1.5; }
+#scene { position: relative; overflow: hidden; }
+#lake { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+#location, #notice, #meter { position: absolute; pointer-events: none; }
+#location { top: 1.65cqw; left: 2.2cqw; color: #ffebd1; text-shadow: 0 1px 5px #15252d, 0 1px 8px #15252d; }
+#location strong { display: block; font: bold 2.95cqw Georgia, serif; }
+#notice { bottom: 1.5cqw; left: 2.2cqw; padding: 0.8cqw 1.15cqw; background: #0b242cee; border-left: 3px solid #edb774; font-size: 1.4cqw; max-width: 41cqw; }
+#meter { bottom: 1.5cqw; right: 2.2cqw; width: 32cqw; background: #102a32f5; border: 1px solid #bf996c; padding: 1.1cqw 1.3cqw; }
+.track { display: block; position: relative; height: 0.9cqw; margin: 0.6cqw 0; background: #34474b; }
+.track i { display: block; height: 100%; background: #eaba7e; }
+.track b { position: absolute; left: 24%; right: 28%; top: 0; bottom: 0; background: #407a68; opacity: 0.9; }
+.track.tension i { position: absolute; height: 150%; top: -25%; width: 0.42cqw; background: #fff1bf; }
+nav { display: flex; gap: 0.65cqw; }
+button { font: 600 1.27cqw "Segoe UI", sans-serif; color: inherit; padding: 0.72cqw 0.85cqw; border: 1px solid #4d6667; background: #203a40; cursor: pointer; border-radius: 3px; }
+button:hover, button:focus-visible { background: #426060; }
+button.active, button.primary { color: #172e32; background: #edc087; border-color: #edc087; }
+button:disabled { opacity: 0.55; cursor: default; }
+kbd { font: bold 1cqw Consolas, monospace; opacity: 0.75; margin-right: 0.3cqw; }
+#panel, #overlay .paper { background: #f1dfbb; color: #203a38; border: 1px solid #fbeac5; box-shadow: 0 6px 24px #071a2466; }
+#panel { position: absolute; right: 2cqw; top: 1.5cqw; bottom: 1.5cqw; width: 37cqw; padding: 1.45cqw; overflow: auto; }
+#panel small, .paper small { color: #76502d; }
+#panel h2, .paper h1 { font-family: Georgia, serif; margin: 0.25em 0; }
+#panel h2 { font-size: 2.9cqw; }
+#panel p, #panel li { font-size: 1.33cqw; }
+#panel button, .paper button { color: #f9ecd4; }
+#panel .primary, .paper .primary { color: #1c393a; }
+.close { float: right; }
+.portrait { display: block; width: 100%; height: 8.6cqw; background: #174148; }
+.receipt { display: flex; justify-content: space-between; gap: 0.6cqw; border-bottom: 1px solid #b9a27d; padding: 0.5cqw 0; font-size: 1.2cqw; }
+.receipt strong { font-size: 1.45cqw; }
+.receipt button { flex: none; align-self: center; padding: 0.45cqw 0.65cqw; }
+.sale { display: flex; justify-content: space-between; align-items: center; background: #dec79e; padding: 0.8cqw; margin: 0.65cqw 0; font-size: 1.6cqw; }
+.gear-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1cqw; }
+.gear-list h3 { margin: 0.9cqw 0 0.2cqw; font: bold 1.78cqw Georgia, serif; }
+.gear-list .receipt { align-items: center; min-height: 3.08cqw; }
+.gear-list button { font-size: 1.05cqw; padding-inline: 0.44cqw; }
+.gear-list small { font-size: .84cqw; }
+#panel:has(.gear-list) { width: 42cqw; }
+.track.tension::after { content: ""; position: absolute; right: 0; width: 18%; height: 100%; background: #914e48; }
+.track.tension i { z-index: 1; }
+#overlay { position: absolute; inset: 0; display: grid; place-items: center; background: #11273060; }
+#overlay .paper { width: 46cqw; padding: 2.1cqw 2.6cqw; }
+.paper h1 { font-size: 5.1cqw; line-height: 0.98; }
+.paper p { font-size: 1.55cqw; line-height: 1.5; }
+[hidden] { display: none !important; }

@@ -1,53 +1,71 @@
-// Keyboard and pointer input. Held keys give a steering direction; one-shot presses (start or
-// restart, pause) are queued as bit flags and taken once by the loop, so a press between two
-// frames is never lost and never counted twice.
+import { WIDTH, HEIGHT } from './config.js';
 
-export const ACTION_CONFIRM = 1;
-export const ACTION_PAUSE = 2;
-
-const LEFT = new Set(['ArrowLeft', 'KeyA']);
-const RIGHT = new Set(['ArrowRight', 'KeyD']);
-const CONFIRM = new Set(['Space', 'Enter']);
-const PAUSE = new Set(['KeyP', 'Escape']);
-
-export function createInput(target) {
-  let left = false;
-  let right = false;
-  let actions = 0;
-
-  window.addEventListener('keydown', (event) => {
-    if (LEFT.has(event.code)) left = true;
-    else if (RIGHT.has(event.code)) right = true;
-    else if (CONFIRM.has(event.code)) {
-      if (!event.repeat) actions |= ACTION_CONFIRM;
-    } else if (PAUSE.has(event.code)) {
-      if (!event.repeat) actions |= ACTION_PAUSE;
-    } else return;
-    event.preventDefault();
+export function bindInput(scene, actions) {
+  const keys = new Set();
+  let mouse = false;
+  let dragging = false;
+  let origin = 0;
+  const pointer = { x: 646, y: 273 };
+  const move = event => {
+    const rect = scene.getBoundingClientRect();
+    pointer.x = (event.clientX - rect.left) * WIDTH / rect.width;
+    pointer.y = (event.clientY - rect.top) * HEIGHT / rect.height;
+  };
+  const map = { Enter: 'enter', KeyL: 'log', KeyB: 'shop', KeyP: 'pause', KeyM: 'mute', Escape: 'close',
+    Digit1: 'spot-0', Digit2: 'spot-1', Digit3: 'spot-2' };
+  window.addEventListener('keydown', event => {
+    if (event.code === 'Space' && event.target.closest('button') && !event.target.matches(':focus-visible')) {
+      event.target.blur();
+    }
+    if ((event.code === 'Space' || event.code === 'Enter') && document.activeElement?.matches('button')) return;
+    if (event.code === 'Space') event.preventDefault();
+    keys.add(event.code);
+    if (event.repeat) return;
+    if (event.code === 'Space') actions.press();
+    if (event.code === 'KeyR') actions.restart();
+    if (map[event.code]) actions.command(map[event.code]);
   });
-  window.addEventListener('keyup', (event) => {
-    if (LEFT.has(event.code)) left = false;
-    else if (RIGHT.has(event.code)) right = false;
+  window.addEventListener('keyup', event => {
+    keys.delete(event.code);
+    if (event.code === 'Space') actions.release();
   });
-  // A key released while the tab is hidden never sends keyup: let go of everything on blur.
   window.addEventListener('blur', () => {
-    left = false;
-    right = false;
+    keys.clear();
+    mouse = false;
+    dragging = false;
+    actions.cancel();
   });
-  target.addEventListener('pointerdown', () => {
-    actions |= ACTION_CONFIRM;
+  scene.addEventListener('pointermove', event => {
+    move(event);
+    if (mouse && Math.abs(pointer.x - origin) > 18) dragging = true;
   });
-
+  scene.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    move(event);
+    mouse = true;
+    dragging = false;
+    origin = pointer.x;
+    scene.setPointerCapture(event.pointerId);
+    actions.press(true);
+  });
+  scene.addEventListener('pointerup', () => {
+    mouse = false;
+    dragging = false;
+    actions.release(true);
+  });
+  scene.addEventListener('pointercancel', () => {
+    mouse = false;
+    dragging = false;
+    actions.cancel();
+  });
+  scene.addEventListener('wheel', event => {
+    event.preventDefault();
+    actions.depth(Math.sign(event.deltaY) * (event.shiftKey ? .7 : .32));
+  }, { passive: false });
   return {
-    /** -1 for left, 1 for right, 0 for neither or both. */
-    direction() {
-      return (right ? 1 : 0) - (left ? 1 : 0);
-    },
-    /** The one-shot presses since the last call, as ACTION_* flags. */
-    takeActions() {
-      const taken = actions;
-      actions = 0;
-      return taken;
-    },
+    pointer,
+    reeling: () => keys.has('Space') || mouse,
+    retrieving: () => keys.has('KeyR') || dragging,
+    depth: () => Number(keys.has('KeyS')) - Number(keys.has('KeyW')),
   };
 }
